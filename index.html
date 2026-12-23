@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <meta name="description" content="从生产调度的可选机器集出发，用交互图解理解无线小区节能、覆盖与容量。">
+  <title>小区 A 可以休眠吗？ · 无线优化实验室</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="defs">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0zM12 6v14"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15M15 6v15"/></symbol>
+    <symbol id="record" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M12 7v6l4 2"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1-1-1-2V6q0-2 2-2ZM8 9h8m-8 4h5"/></symbol>
+    <symbol id="pop" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15M9 5H4v15h15v-5"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8zM11 13 21 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+<header><div class="wrap bar">
+  <a href="#lesson" class="brand"><img src="mark.svg" width="36" height="36" alt="">无线优化实验室</a>
+  <nav aria-label="主导航">
+    <a href="#lesson"><svg><use href="#book"/></svg>当前课程</a>
+    <a href="#roadmap"><svg><use href="#map"/></svg>学习地图</a>
+    <a href="#history"><svg><use href="#record"/></svg>学习记录</a>
+  </nav>
+  <button id="askOpen" class="light"><svg><use href="#chat"/></svg>向老师提问</button>
+</div></header>
+<main class="wrap">
+ <section id="lesson">
+  <div class="intro">
+   <div><div class="eyebrow">第 01 课 <span>/</span> 无线资源分配</div><h1>小区 A 可以休眠吗？</h1></div>
+   <ol id="steps" aria-label="本轮学习进度"><li>缝合</li><li>输出</li><li>反馈</li></ol>
+  </div>
+  <div class="workspace">
+   <article class="case panel">
+    <div class="case-head"><div class="category"><i></i>真实案例 · 广西梧州</div>
+    <a href="https://carrier.huawei.com/cn/industry-perspective/adn/success-stories/03" target="_blank" rel="noopener noreferrer">广西电信案例原文 <svg><use href="#pop"/></svg></a></div>
+    <p class="story">马梧高速附近，同一座基站朝向居民区的扇区业务较忙，朝向公路和山地的扇区业务较少。为节电，广西电信让后者的部分载频关闭更久，同时跟踪用户上网速率。</p>
+    <div class="figure-head"><strong id="diagramTitle">A 休眠后的可选小区</strong>
+      <div class="switch" role="group" aria-label="场景对照"><button id="net" aria-pressed="true">无线网络</button><button id="factory" aria-pressed="false">车间调度</button></div>
+    </div>
+    <figure>
+      <img id="scene" src="diagram.svg" width="780" height="338" alt="居民楼只能接入 B，公园可以接入 B 或 C。">
+      <div id="plant" hidden>
+       <div class="part"><span>甲</span>甲类工件</div><div class="machine">机器 B</div>
+       <svg class="links" role="img" aria-label="甲类只能交给 B，乙类可交给 B 或 C">
+        <defs><marker id="head" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L8 5 1 9" stroke="context-stroke" fill="none"/></marker></defs>
+        <g marker-end="url(#head)" stroke-width="2.5">
+         <line x1="0" x2="99%" y1="25%" y2="25%" stroke="#285ed9"/>
+         <line x1="0" x2="99%" y1="70%" y2="31%" stroke="#148673"/>
+         <line x1="0" x2="99%" y1="75%" y2="75%" stroke="#148673"/>
+        </g>
+       </svg>
+       <div class="part other"><span>乙</span>乙类工件</div><div class="machine">机器 C</div>
+      </div>
+      <figcaption><b>教学模拟</b><span id="caption">箭头指向可以接手业务的小区。每单位业务消耗相同的资源。</span></figcaption>
+    </figure>
+    <div class="metrics" aria-live="polite"><div><span id="firstName">居民楼需求</span><strong id="firstNum">40</strong></div><div><span id="secondName">公园需求</span><strong id="secondNum">20</strong></div><div><span>B 的余量</span><strong id="roomB">40</strong></div><div><span>C 的余量</span><strong id="roomC">40</strong></div></div>
+   </article>
+   <section class="panel task" aria-label="当前学习任务">
+    <div class="tasktop"><span class="eyebrow" id="phase"></span><span id="mode" class="secondary"></span></div>
+    <div id="connect">
+      <h2>谁能接手 A 的业务？</h2>
+      <p>假设夜里想让小区 A 休眠省电，居民楼和公园里原本由 A 服务的用户得先转走。就像机器停机时要看工序的<strong>可选机器集</strong>，这里要看每组用户还能接入哪些小区。</p>
+      <div class="example">
+       <div class="smalltitle">一种可行的分配</div>
+       <div class="rowtitle"><span id="example1">居民楼 → B</span><strong>40 / 40</strong></div>
+       <div class="meter"><i></i></div>
+       <div class="rowtitle"><span id="example2">公园 → C</span><strong>20 / 40</strong></div>
+       <div class="meter green"><i></i></div>
+       <p id="exampleNote">B 刚好满载，C 还有 20 单位余量。</p>
+      </div>
+      <p class="boundary">类比的边界在于，无线用户移动后，能接入的小区和所需资源都可能变化。</p>
+      <button class="primary block" id="start">做一道变式题 <svg><use href="#next"/></svg></button>
+    </div>
+    <form id="answer" hidden>
+     <h2 id="problem"></h2><p id="change"></p>
+     <fieldset><legend>你会怎么决定？</legend>
+      <label><input type="radio" name="decision" value="yes">可以休眠</label><label><input type="radio" name="decision" value="no">暂不休眠</label><label><input type="radio" name="decision" value="unsure">还不确定</label>
+     </fieldset>
+     <label for="reason">判断依据</label><textarea id="reason" rows="3" maxlength="300" placeholder="用一两句话说明你的分配方案或疑问"></textarea>
+     <div class="rowtitle"><button id="hintBtn" class="textbtn" type="button">给我一点提示</button><span class="secondary" id="length">0 / 300</span></div>
+     <p id="hint" class="tint" hidden></p><div class="error" role="alert" id="error"></div>
+     <button class="primary block" type="submit">核对判断，查看反馈 <svg><use href="#next"/></svg></button>
+     <button class="textbtn centered" type="button" id="back">回看例题</button>
+    </form>
+    <div id="feedback" hidden>
+      <h2 id="verdict"></h2><p id="diagnosis"></p>
+      <div class="example">
+       <div class="rowtitle"><strong id="barTitle"></strong><span id="barValue"></span></div><div id="mathBar" class="meter"><i></i><em></em></div>
+       <div id="mathText"></div>
+      </div>
+      <p class="answerQuote" id="quote"></p>
+      <button class="primary block" id="discuss"><svg><use href="#send"/></svg>发到当前对话，点评理由</button>
+      <div class="rowtitle"><button class="textbtn" id="redo">重新作答</button><button class="textbtn" id="nextQuestion">换题复测 →</button></div>
+    </div>
+    <div class="bottom-note" id="footnote"></div>
+   </section>
+  </div>
+  <footer><span>本课只检验覆盖和容量，实际节能还需验证网络稳定性与用户体验。</span><a href="https://carrier.huawei.com/dam/asset/view/0e9a86118a41481786b66817c524a69f.pdf#page=39" rel="noopener noreferrer" target="_blank">华为 · 协同节能方案 <svg><use href="#pop"/></svg></a></footer>
+ </section>
+ <section id="roadmap" hidden>
+  <div class="intro"><div><div class="eyebrow">6 个阶段 · 18 个小步</div><h1>学习地图</h1></div><a class="light" href="#lesson">进入当前课程 <svg><use href="#next"/></svg></a></div>
+  <p>从调度约束出发，逐步回答什么时候休眠、如何唤醒、怎样验证节电收益。当前开放第 01 课，其余为学习计划。</p>
+  <div id="topics"></div>
+ </section>
+ <section id="history" hidden>
+  <div class="intro"><div><div class="eyebrow">仅此浏览器</div><h1>学习记录</h1></div><button class="light" id="download">导出记录</button></div>
+  <p>第一次试学不计入记录。复测只保存题目、判断、提示使用和核对结果。理由与提问不写入浏览器存储。清除站点数据会移除记录。</p>
+  <div id="historyRows" class="panel"></div>
+  <div class="rowtitle"><a href="#lesson">回到练习 →</a><button id="erase" class="textbtn">清空本地记录</button></div>
+ </section>
+ <p id="storageNotice" role="alert" class="error"></p>
+</main>
+<dialog id="contact" aria-labelledby="contactTitle">
+ <div class="rowtitle"><h2 id="contactTitle">向老师提问</h2><button class="icon" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="questionArea"><label for="question">想问什么？</label><textarea rows="3" maxlength="300" id="question" placeholder="比如，负载和流量有什么区别？"></textarea></div>
+ <details id="preview"><summary>将发到对话的完整内容</summary><div id="payload"></div></details>
+ <p class="secondary">已连接的 Windows 电脑会弹出本机预览窗口。点击「确认发送」后，回复出现在原 Codex 对话里。其他设备可复制内容手动发送。</p>
+ <div id="sendNote" role="status"></div>
+ <div class="actions"><button class="light" id="copy">复制内容</button><button class="primary" id="launch">打开本机预览 <svg><use href="#pop"/></svg></button></div>
+</dialog>
+</body>
+</html>

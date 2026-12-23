@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 338" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">居民楼与公园的可达小区</title>
+  <desc id="desc">蓝色路径从居民楼指向小区 B。两条绿色路径从公园分别指向小区 B 和小区 C。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2=".86" y2="1">
+      <stop stop-color="#edf5fc"/><stop offset="1" stop-color="#e2edf7"/>
+    </linearGradient>
+    <linearGradient id="grass" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#c8eedc"/><stop offset="1" stop-color="#97d9be"/>
+    </linearGradient>
+    <linearGradient id="leaves" x1="0" y1=".08" x2=".84" y2=".78">
+      <stop stop-color="#68ccaa"/><stop offset="1" stop-color="#239780"/>
+    </linearGradient>
+    <linearGradient id="windows" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4c82c1"/><stop offset="1" stop-color="#83afdc"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c8dfef"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-40%" width="155%" height="195%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#25476b" flood-opacity=".14"/>
+    </filter>
+    <path id="street" d="M-30 186 287 148Q350 141 408 153L512 173Q557 181 611 177L801 161M316 -35 220 150Q214 160 224 176L358 367M527 -25 471 164 449 365M-20 320 297 284 478 307 832 292"/>
+    <path id="lanes" d="M-30 186 191 159M255 152 287 148Q350 141 408 153L439 159M504 171 512 173Q557 181 611 177L801 161M316 -35 233 125M240 198 285 262M321 314 358 367M527 -25 479 137M468 195 459 273M-20 320 268 287M337 289 418 300M489 306 832 292"/>
+    <g id="zebra" stroke="#fff" stroke-width="2.8">
+      <path d="M-8 -6H8M-8 -1H8M-8 4H8M-8 9H8"/>
+    </g>
+    <g id="tree">
+      <ellipse cx="5" cy="0" rx="12" ry="4" fill="#578d93" opacity=".21"/>
+      <path d="M0 0V-14" stroke="#46736b" stroke-width="2.7" stroke-linecap="round"/>
+      <path d="M0-6C-9-6-12-13-7-22Q-4-31 0-31T7-22C12-12 8-6 0-6" fill="url(#leaves)"/>
+      <path d="M-6-15Q-5-23-1-26" stroke="#b6f2cf" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".65"/>
+    </g>
+    <g id="pine">
+      <ellipse cx="3" cy="0" rx="12" ry="4" fill="#578d93" opacity=".23"/>
+      <path d="M0 0V-14" stroke="#46736b" stroke-width="2.7" stroke-linecap="round"/>
+      <path d="M-10-8-4-20H-7L0-35 8-19H5L11-8Q1-3-10-8" fill="#2f9f80"/>
+      <path d="M-10-8-4-20H-7L0-35V-6Z" fill="#5bc197"/>
+    </g>
+    <g id="row">
+      <path fill="url(#windows)" d="M0 0H7V9H0ZM11 0H18V9H11ZM25 0H32V9H25ZM36 0H43V9H36Z"/>
+      <path d="M0 9.3H18M25 9.3H43" stroke="#fff" stroke-width="1.3"/>
+    </g>
+    <g id="residence">
+      <path d="M0 0 54 12 87-1 35-13Z" fill="#547ca6" opacity=".14" transform="translate(8 8)"/>
+      <path d="M0-82 55-70V12L0 0Z" fill="url(#wall)"/>
+      <path d="M55-70 83-81V1L55 12Z" fill="#8fb2d4"/>
+      <g transform="matrix(1 .218 0 1 6 -77)">
+        <use xlink:href="#row"/><use xlink:href="#row" y="15"/><use xlink:href="#row" y="30"/><use xlink:href="#row" y="45"/>
+        <path d="M0 60H8V70H0ZM35 60H43V70H35Z" fill="url(#windows)"/>
+        <path d="M14 60H29V77H14Z" fill="#46678a"/>
+        <path d="M16 62H27V76H16Z" fill="#74a5cf"/>
+        <path d="M21.5 62V77" stroke="#f0f8ff" stroke-width="1.2"/>
+        <path d="M10 57H32V60H10Z" fill="#5285bd"/>
+        <path d="M-6 12H49M-6 27H49M-6 42H49M-6 57H49" stroke="#fff" stroke-width="1.75"/>
+      </g>
+      <g transform="matrix(1 -.394 0 1 61 -66)" fill="#527da6">
+        <path id="sidewindows" d="M0 0H5V9H0ZM11 0H16V9H11Z"/>
+        <use xlink:href="#sidewindows" y="15"/><use xlink:href="#sidewindows" y="30"/>
+        <use xlink:href="#sidewindows" y="45"/><use xlink:href="#sidewindows" y="60"/>
+      </g>
+      <path d="M-2-84 55-72V-68L-2-80Z" fill="#c1d9f3"/>
+      <path d="M55-72 85-84V-80L55-68Z" fill="#628ab3"/>
+      <path d="M-2-84 28-96 85-84 55-72Z" fill="#fff"/>
+      <path d="M6-84 29-93 77-83 54-75Z" fill="#aac7e4"/>
+      <path d="M22-86V-92L41-88V-82ZM41-88 52-92V-86L41-82Z" fill="#779ec6"/>
+      <path d="M22-92 34-96 52-92 41-88Z" fill="#f8fbff"/>
+    </g>
+    <g id="station">
+      <ellipse cx="1" cy="3" rx="53" ry="17" fill="#b1cde1" opacity=".4"/>
+      <path d="M-45-2 1-14 46-2V3L1 16-45 4Z" fill="#94b2cf"/>
+      <path d="M-45-2 1-15 46-2 1 11Z" fill="#f9fcff"/>
+      <path d="M-30-3 0-11 34-2 1 6Z" fill="#dfebf8"/>
+      <path d="M-16 1 0-5 31-1 20 4Z" fill="#99b3d0" opacity=".52"/>
+      <path d="M0-63V-5M-14-3 0-13 16-3M-11-20 0-29 11-20M-7-37 0-45 7-37" stroke="#8ca4bd" stroke-width="2.8" fill="none"/>
+      <g fill="none" stroke="#426588" stroke-linejoin="round">
+        <path d="M-18 1-3-61H3L18 1" stroke-width="4"/>
+        <path d="M-17-1 12-19H-12L17-1M-12-19 8-37H-8L12-19M-8-37 4-52H-4L8-37" stroke-width="2.5"/>
+        <path d="M0-53V-79" stroke-width="3.5"/>
+      </g>
+      <path d="M-22 1H-14M14 1H22" stroke="#264663" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-11-58H11M-10-68H10" stroke="#547598" stroke-width="2.5"/>
+      <g stroke="#567ca1" stroke-width="1.5">
+        <rect x="-14" y="-74" width="7.5" height="21" rx="2.5" fill="#f8fcff"/>
+        <rect x="6.5" y="-74" width="7.5" height="21" rx="2.5" fill="#d1e6f7"/>
+      </g>
+      <circle cy="-80" r="4" fill="#285ed9" stroke="#fff" stroke-width="1.5"/>
+      <g fill="none" stroke="#285ed9" stroke-width="3.4" stroke-linecap="round">
+        <path d="M-22-81Q-31-72-23-63M22-81Q31-72 23-63"/>
+        <path d="M-30-89Q-46-73-32-55M30-89Q46-73 32-55" opacity=".55"/>
+      </g>
+    </g>
+    <path id="homes-b" d="M215 86C323 43 449 47 565 76"/>
+    <path id="park-b" d="M215 237C332 225 407 119 565 105"/>
+    <path id="park-c" d="M215 237C331 281 461 278 565 240"/>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="27" markerHeight="27" refX="20" refY="13" orient="auto">
+      <path d="M1 2 24 13 1 24 5 13Z" fill="#285ed9" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    </marker>
+    <marker id="green" markerUnits="userSpaceOnUse" markerWidth="27" markerHeight="27" refX="20" refY="13" orient="auto">
+      <path d="M1 2 24 13 1 24 5 13Z" fill="#148673" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    </marker>
+    <g id="car">
+      <rect x="-12" y="-3" width="25" height="11" rx="4" fill="#94adc8" opacity=".45"/>
+      <rect x="-13" y="-6" width="25" height="11" rx="4" fill="#fff"/>
+      <path d="M-8-5H7L9 0 7 4H-8L-10 0Z" fill="#7e9ebb"/>
+      <rect x="-6" y="-4" width="10" height="8" rx="2" fill="#dae8f3"/>
+    </g>
+  </defs>
+  <rect width="780" height="338" fill="url(#sky)"/>
+  <g fill="#d4e7f5" opacity=".72">
+    <path d="M4 0H228L209 34 0 48ZM0 69 35 67 22 152 0 156ZM364 0H482L458 49 333 40Z"/>
+    <path d="M680 0H780V98L737 105ZM719 120 780 106V145L710 153ZM715 201 780 191V267L693 275Z"/>
+    <path d="M253 191 372 186 409 247 321 255ZM488 210 551 200 522 273 475 271Z"/>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <use xlink:href="#street" stroke="#f7fbff" stroke-width="31"/>
+    <use xlink:href="#street" stroke="#d0e0ed" stroke-width="22"/>
+    <use xlink:href="#lanes" stroke="#fff" stroke-width="1.7" stroke-dasharray="12 10"/>
+  </g>
+  <use xlink:href="#zebra" transform="translate(192 159) rotate(82)"/>
+  <use xlink:href="#zebra" transform="translate(251 153) rotate(82)"/>
+  <use xlink:href="#zebra" transform="translate(470 192) rotate(7)"/>
+  <use xlink:href="#zebra" transform="translate(495 168) rotate(101)"/>
+  <use xlink:href="#car" transform="translate(51 173) rotate(-7) scale(.85)"/>
+  <use xlink:href="#car" transform="translate(709 165) rotate(-4) scale(.85)"/>
+  <use xlink:href="#car" transform="translate(329 327) rotate(54) scale(.8)"/>
+  <g opacity=".6">
+    <use xlink:href="#tree" transform="translate(34 138) scale(.68)"/>
+    <use xlink:href="#tree" transform="translate(22 129) scale(.55)"/>
+    <use xlink:href="#tree" transform="translate(710 119) scale(.8)"/>
+    <use xlink:href="#pine" transform="translate(725 126) scale(.64)"/>
+    <use xlink:href="#tree" transform="translate(724 259) scale(.62)"/>
+    <use xlink:href="#tree" transform="translate(738 249) scale(.77)"/>
+    <use xlink:href="#tree" transform="translate(400 128) scale(.62)"/>
+    <use xlink:href="#pine" transform="translate(384 132) scale(.56)"/>
+    <use xlink:href="#tree" transform="translate(366 218) scale(.68)"/>
+    <use xlink:href="#tree" transform="translate(378 224) scale(.56)"/>
+    <use xlink:href="#pine" transform="translate(17 266) scale(.8)"/>
+  </g>
+  <g>
+    <path d="M45 109 116 90 210 98 191 123 102 136Z" fill="#b7d4e1"/>
+    <path d="M45 105 116 86 210 94 191 119 102 132Z" fill="#f7fbff"/>
+    <path d="M52 105 95 92 197 99 183 116 103 128Z" fill="#bfe7d7"/>
+    <use xlink:href="#residence" transform="translate(112 98) scale(.88)"/>
+    <use xlink:href="#residence" transform="translate(65 113) scale(.78)"/>
+    <use xlink:href="#tree" transform="translate(58 115) scale(.7)"/>
+    <use xlink:href="#tree" transform="translate(138 118) scale(.73)"/>
+    <use xlink:href="#tree" transform="translate(188 111) scale(.67)"/>
+  </g>
+  <g>
+    <path d="M44 242 136 211Q143 209 153 212L211 233V239Q211 244 202 248L113 278Q105 281 97 277L44 254Q36 250 44 242Z" fill="#81bfad"/>
+    <path d="M45 238 136 207Q143 205 153 208L205 228Q219 235 202 242L113 272Q105 275 97 272L44 249Q34 244 45 238Z" fill="url(#grass)" stroke="#e9fff5" stroke-width="2"/>
+    <path d="M63 256C91 248 106 253 122 237S160 228 188 221M121 239Q141 249 166 253" fill="none" stroke="#fff5dc" stroke-width="6"/>
+    <path d="M82 236Q88 226 110 227C125 227 111 241 100 240Q78 243 82 236Z" fill="#77bdda" stroke="#d6f5fc" stroke-width="1.5"/>
+    <g stroke="#95683c" stroke-width="2" stroke-linecap="round">
+      <path d="M103 259V264M117 255V260"/>
+      <path d="M100 258 120 252M100 254 120 248" stroke-width="3" stroke="#c08950"/>
+    </g>
+    <use xlink:href="#pine" transform="translate(58 242) scale(.93)"/>
+    <use xlink:href="#tree" transform="translate(77 232) scale(.92)"/>
+    <use xlink:href="#tree" transform="translate(110 220) scale(.78)"/>
+    <use xlink:href="#pine" transform="translate(140 216) scale(.81)"/>
+    <use xlink:href="#tree" transform="translate(157 220) scale(.74)"/>
+    <use xlink:href="#tree" transform="translate(183 240) scale(.85)"/>
+    <use xlink:href="#pine" transform="translate(171 245) scale(.67)"/>
+  </g>
+  <use xlink:href="#station" transform="translate(625 112)"/>
+  <use xlink:href="#station" transform="translate(625 263)"/>
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#fff" stroke-width="10">
+      <use xlink:href="#homes-b"/><use xlink:href="#park-b"/><use xlink:href="#park-c"/>
+    </g>
+    <use xlink:href="#homes-b" stroke="#285ed9" stroke-width="5" marker-end="url(#blue)"/>
+    <use xlink:href="#park-b" stroke="#148673" stroke-width="5" marker-end="url(#green)"/>
+    <use xlink:href="#park-c" stroke="#148673" stroke-width="5" marker-end="url(#green)"/>
+  </g>
+  <g stroke="#fff" stroke-width="3">
+    <circle cx="215" cy="86" r="8" fill="#285ed9"/>
+    <circle cx="215" cy="237" r="8" fill="#148673"/>
+  </g>
+  <g fill="#fff" filter="url(#shadow)">
+    <rect x="80" y="129" width="100" height="32" rx="10"/>
+    <rect x="90" y="280" width="80" height="32" rx="10"/>
+    <rect x="574" y="129" width="102" height="32" rx="10"/>
+    <rect x="574" y="280" width="102" height="32" rx="10"/>
+  </g>
+  <g fill="#1b3450" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="600" font-size="20" text-anchor="middle">
+    <text x="130" y="152">居民楼</text>
+    <text x="130" y="303">公园</text>
+    <text x="625" y="152">小区 B</text>
+    <text x="625" y="303">小区 C</text>
+  </g>
+</svg>
