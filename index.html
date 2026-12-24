@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
-  <meta name="description" content="从生产调度的可选机器集出发，用交互图解理解无线小区节能、覆盖与容量。">
-  <title>小区 A 可以休眠吗？ · 无线优化实验室</title>
+  <meta name="description" content="在模拟城市中探索来源可查的无线网络工程问题，查看技术路线、验证结果与论文，并用调度类比做迁移练习。">
+  <title>工程地图 · 无线优化实验室</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script defer src="study.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="cases.js"></script>
+  <script defer src="candidates.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="study.js?v=2"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs">
@@ -25,16 +29,79 @@
   </defs>
 </svg>
 <header><div class="wrap bar">
-  <a href="#lesson" class="brand"><img src="mark.svg" width="36" height="36" alt="">无线优化实验室</a>
+  <a href="#city" class="brand"><img src="mark.svg" width="36" height="36" alt="">无线优化实验室</a>
   <nav aria-label="主导航">
+    <a href="#city"><svg><use href="#map"/></svg>工程地图</a>
     <a href="#lesson"><svg><use href="#book"/></svg>当前课程</a>
-    <a href="#roadmap"><svg><use href="#map"/></svg>学习地图</a>
+    <a href="#roadmap"><svg><use href="#next"/></svg>学习路线</a>
     <a href="#history"><svg><use href="#record"/></svg>学习记录</a>
   </nav>
   <button id="askOpen" class="light"><svg><use href="#chat"/></svg>向老师提问</button>
 </div></header>
 <main class="wrap">
- <section id="lesson">
+ <section id="city" aria-label="工程地图">
+  <div class="atlas-title">
+   <div><h1>无线网络工程地图</h1><p>在模拟城市中探索 <b id="caseCount"></b> 个工程问题，点选地点查看方案与效果。</p></div>
+   <div class="toolrow">
+    <button class="light" id="caseIndex"><svg><use href="#map"/></svg>问题目录</button>
+    <button class="light" id="paperIndex"><svg><use href="#book"/></svg>论文索引</button>
+   </div>
+  </div>
+  <div class="atlas-grid">
+   <div id="mapColumn">
+    <div class="panel map-panel">
+     <div class="map-top"><div id="filters" role="group" aria-label="选择工程主题"></div>
+      <button id="zoomCity" aria-pressed="false" title="放大后可滚动查看地图">＋ 放大</button></div>
+     <div class="map-top demo-heading" hidden>
+      <strong>联合休眠 · 教学模拟</strong><button id="exitDemo" class="textbtn">返回全城</button>
+     </div>
+     <div id="viewport">
+      <div id="cityPlan">
+       <img src="city.webp" alt="示意城市，山路、住宅和体育场位于北部，商圈在中心，高铁跨城，地铁和港口位于南部。" width="1536" height="1024">
+       <div id="markers" role="group" aria-label="选择地图上的工程问题"></div>
+       <div id="transfer" hidden>
+        <svg viewBox="0 0 1536 1024" role="img" aria-label="模拟 A 和 B 休眠时都只能转给 C">
+         <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor" stroke="none"/></marker></defs>
+         <path class="route-base" d="M260 345 Q470 630 854 659 M1290 305 Q1190 580 984 659"/>
+         <path id="arrowA" d="M260 345 Q470 630 854 659"/>
+         <path id="arrowB" d="M1290 305 Q1190 580 984 659"/>
+        </svg>
+        <button id="siteA" aria-pressed="false"></button>
+        <button id="siteB" aria-pressed="false"></button>
+        <div id="siteC"></div>
+       </div>
+      </div>
+     </div>
+     <div class="map-foot">
+      <span id="spotLabel"></span>
+      <a href="#city/cluster/demo" class="demo-link">演示联合休眠 ↗</a>
+      <div class="pager"><button id="prevSpot" aria-label="上一个工程问题">←</button><span id="spotPos"></span><button id="nextSpot" aria-label="下一个工程问题">→</button></div>
+     </div>
+     <div id="simulation" hidden>
+      <p>点图上的 A、B 切换休眠。A 有 20 单位业务，B 有 25，均只能转给 C。假设覆盖合格且每单位耗用相同资源。</p>
+      <div class="sim-cap"><label for="capacity">C 的余量</label><input type="range" min="10" max="60" step="5" value="35" id="capacity"><output for="capacity" id="capValue">35</output></div>
+      <div class="capacityBar" aria-hidden="true"><i id="loadA"></i><i id="loadB"></i><b id="boundC"></b></div>
+      <p id="simOutcome" aria-live="polite"></p>
+      <p class="sim-limit">竖线表示容量上限。这里仅检验承接容量，所有数值均为教学假设。</p>
+     </div>
+    </div>
+    <p class="map-note">地点仅作示意。案例来自不同网络，只有明确署名的研究标注为华为 Experience Lab 参与。</p>
+   </div>
+   <article class="panel atlas-info" id="info" tabindex="-1">
+    <div class="info-kicker">
+     <span id="badge"></span><span id="level"></span>
+     <button class="textbtn" id="backToMap">↑ 回到地图</button>
+    </div>
+    <h2 id="caseTitle" aria-live="polite"></h2>
+    <p id="place"></p>
+    <div class="atlas-tabs" id="caseTabs" role="group" aria-label="选择内容">
+      <button data-mode="brief">工程问题</button><button data-mode="proof">证据与论文</button><button data-mode="practice">动手练习</button>
+    </div>
+    <div id="caseContent"></div>
+   </article>
+  </div>
+ </section>
+ <section id="lesson" hidden>
   <div class="intro">
    <div><div class="eyebrow">第 01 课 <span>/</span> 无线资源分配</div><h1>小区 A 可以休眠吗？</h1></div>
    <ol id="steps" aria-label="本轮学习进度"><li>缝合</li><li>输出</li><li>反馈</li></ol>
@@ -114,12 +181,21 @@
  </section>
  <section id="history" hidden>
   <div class="intro"><div><div class="eyebrow">仅此浏览器</div><h1>学习记录</h1></div><button class="light" id="download">导出记录</button></div>
-  <p>第一次试学不计入记录。复测只保存题目、判断、提示使用和核对结果。理由与提问不写入浏览器存储。清除站点数据会移除记录。</p>
+  <p>课程试学不计入记录。复测和地图练习只保存时间、题号、选择、核对结果与提示使用情况。理由与提问不会写入浏览器存储。清除站点数据会移除记录。</p>
+  <div id="cityHistory"></div>
   <div id="historyRows" class="panel"></div>
   <div class="rowtitle"><a href="#lesson">回到练习 →</a><button id="erase" class="textbtn">清空本地记录</button></div>
  </section>
  <p id="storageNotice" role="alert" class="error"></p>
 </main>
+<dialog id="atlasDialog" aria-labelledby="atlasDialogTitle">
+ <div class="rowtitle"><h2 id="atlasDialogTitle"></h2><button class="icon" id="atlasClose" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="libraryTabs" class="atlas-tabs" role="group" aria-label="索引类型">
+  <button data-view="cases">工程问题</button><button data-view="papers">关联论文</button><button data-view="clues">候选题录</button>
+ </div>
+ <div id="indexSearch"><input type="search" id="findAtlas" placeholder="搜索地点、技术或论文题名" aria-label="搜索当前列表"><span id="matches" aria-live="polite"></span></div>
+ <div id="indexResults"></div>
+</dialog>
 <dialog id="contact" aria-labelledby="contactTitle">
  <div class="rowtitle"><h2 id="contactTitle">向老师提问</h2><button class="icon" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
  <div id="questionArea"><label for="question">想问什么？</label><textarea rows="3" maxlength="300" id="question" placeholder="比如，负载和流量有什么区别？"></textarea></div>
