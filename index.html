@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
-  <meta name="description" content="在模拟城市中探索来源可查的无线网络工程问题，查看技术路线、验证结果与论文，并用调度类比做迁移练习。">
-  <title>工程地图 · 无线优化实验室</title>
+  <meta name="description" content="拖动城市时间轴，了解运营商目标、手机联网过程与一天的负载变化，再进入无线网络工程地图。">
+  <title>城市导览 · 无线优化实验室</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="guide.css">
   <script defer src="cases.js"></script>
   <script defer src="candidates.js"></script>
   <script defer src="atlas.js"></script>
-  <script defer src="study.js?v=2"></script>
+  <script defer src="day-model.js"></script>
+  <script defer src="city-motion.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="study.js?v=3"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs">
@@ -29,8 +33,9 @@
   </defs>
 </svg>
 <header><div class="wrap bar">
-  <a href="#city" class="brand"><img src="mark.svg" width="36" height="36" alt="">无线优化实验室</a>
+  <a href="#guide" class="brand"><img src="mark.svg" width="36" height="36" alt="">无线优化实验室</a>
   <nav aria-label="主导航">
+    <a href="#guide"><svg viewBox="0 0 24 24"><path d="M3 21V9h6v12M9 21V3h8v18M17 11h4v10M2 21h20M12 7h2m-2 4h2m-2 4h2"/></svg>城市导览</a>
     <a href="#city"><svg><use href="#map"/></svg>工程地图</a>
     <a href="#lesson"><svg><use href="#book"/></svg>当前课程</a>
     <a href="#roadmap"><svg><use href="#next"/></svg>学习路线</a>
@@ -39,7 +44,66 @@
   <button id="askOpen" class="light"><svg><use href="#chat"/></svg>向老师提问</button>
 </div></header>
 <main class="wrap">
- <section id="city" aria-label="工程地图">
+ <section id="guide" aria-label="城市导览">
+  <div class="day-heading">
+   <h1><span>第 0 课</span> 一座城市的无线网络</h1>
+   <div id="stages" aria-label="导览步骤">
+    <a href="#guide/0"><b>0</b>业务背景</a><i></i>
+    <a href="#guide/1"><b>1</b>网络构成</a><i></i>
+    <a href="#guide/2"><b>2</b>城市运行</a><i></i>
+    <a href="#city">工程地图 ↗</a>
+   </div>
+  </div>
+  <div class="day-grid">
+   <section class="panel panorama" aria-label="模拟城市和时间轴">
+    <div id="dayScene">
+     <img src="city.webp" width="1536" height="1024" alt="模拟城市里的住宅、写字楼、地铁、商圈、体育场与港口">
+     <canvas id="trafficLayer" aria-hidden="true"></canvas>
+     <div class="timeplate"><strong id="clockTime">08:00</strong><span id="clockPeriod">早高峰</span></div>
+     <div id="zoneButtons" role="group" aria-label="点选区域了解需求和容量"></div>
+     <div id="packetMap" hidden>
+      <svg viewBox="0 0 1536 1024" aria-hidden="true">
+       <path class="transmission" d="M1225 439 Q1280 219 1010 137 L412 729 Q110 597 230 367"/>
+       <path class="transmission flow" d="M1225 439 Q1280 219 1010 137 L412 729 Q110 597 230 367"/>
+       <circle id="packetDot" r="17" fill="#ffdc60" stroke="#fff" stroke-width="5"/>
+      </svg>
+     </div>
+     <div class="map-scale" id="loadLegend"><strong>需求 / 容量</strong><span>≤80%</span><span>80–100%</span><span>超载</span></div>
+     <span class="sim-tag">教学模拟</span>
+    </div>
+    <div class="timeline-wrap">
+     <div class="time-row">
+      <button type="button" id="playDay" aria-pressed="false" aria-label="播放一天"><svg viewBox="0 0 24 24"><path d="M8 4l12 8-12 8z"/></svg></button>
+      <div class="day-plot">
+       <svg id="timeGraph" viewBox="0 0 720 58" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="rise" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e92fa" stop-opacity=".47"/><stop offset="1" stop-color="#5e92fa" stop-opacity=".06"/></linearGradient></defs>
+        <path id="areaGraph" fill="url(#rise)" stroke="none"/>
+        <path id="hundredMark" d="M0 29H720" stroke="#db7725" stroke-dasharray="4 5"/>
+        <path id="lineGraph" stroke="#336ce5" stroke-width="2.2"/>
+        <line id="timeCursor" x1="240" x2="240" y1="1" y2="58"/>
+       </svg>
+       <input id="dayRange" type="range" min="0" max="1440" step="5" value="480" aria-label="拖动时间轴，每步 5 分钟">
+       <div class="time-ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      </div>
+     </div>
+     <div class="day-shortcuts" role="group" aria-label="跳到典型时段">
+      <button data-time="120">02:00 <span>深夜</span></button>
+      <button data-time="480">08:00 <span>通勤</span></button>
+      <button data-time="600">10:00 <span>办公</span></button>
+      <button data-time="1140">19:00 <span>开赛</span></button>
+     </div>
+     <div class="graph-key"><span id="graphLabel"></span><span>虚线为容量上限</span><button id="modelOpen" class="textbtn">模拟说明</button></div>
+     <div class="mobile-summary"><span id="mobileStats"></span><button id="toggleMotion" type="button" aria-pressed="false">暂停动效</button></div>
+    </div>
+   </section>
+   <article class="panel coach" id="dayCoach" tabindex="-1">
+    <div class="phase-strip"><b id="layerNumber"></b><div id="dayPhases"><span>缝合</span><i></i><span>输出</span><i></i><span>反馈</span></div></div>
+    <div id="dayLesson"></div>
+    <button class="textbtn" id="returnScene">↑ 回看城市</button>
+   </article>
+  </div>
+ </section>
+ <section id="city" aria-label="工程地图" hidden>
   <div class="atlas-title">
    <div><h1>无线网络工程地图</h1><p>在模拟城市中探索 <b id="caseCount"></b> 个工程问题，点选地点查看方案与效果。</p></div>
    <div class="toolrow">
@@ -175,19 +239,25 @@
   <footer><span>本课只检验覆盖和容量，实际节能还需验证网络稳定性与用户体验。</span><a href="https://carrier.huawei.com/dam/asset/view/0e9a86118a41481786b66817c524a69f.pdf#page=39" rel="noopener noreferrer" target="_blank">华为 · 协同节能方案 <svg><use href="#pop"/></svg></a></footer>
  </section>
  <section id="roadmap" hidden>
-  <div class="intro"><div><div class="eyebrow">6 个阶段 · 18 个小步</div><h1>学习地图</h1></div><a class="light" href="#lesson">进入当前课程 <svg><use href="#next"/></svg></a></div>
+  <div class="intro"><div><div class="eyebrow">城市导览 · 6 个阶段 · 18 个小步</div><h1>学习路线</h1></div><a class="light" href="#lesson">进入当前课程 <svg><use href="#next"/></svg></a></div>
+  <div class="panel prep"><strong>第 0 课</strong><a href="#guide/0">业务背景</a> → <a href="#guide/1">网络构成</a> → <a href="#guide/2">城市运行</a> → <a href="#city">工程地图</a></div>
   <p>从调度约束出发，逐步回答什么时候休眠、如何唤醒、怎样验证节电收益。当前开放第 01 课，其余为学习计划。</p>
   <div id="topics"></div>
  </section>
  <section id="history" hidden>
   <div class="intro"><div><div class="eyebrow">仅此浏览器</div><h1>学习记录</h1></div><button class="light" id="download">导出记录</button></div>
-  <p>课程试学不计入记录。复测和地图练习只保存时间、题号、选择、核对结果与提示使用情况。理由与提问不会写入浏览器存储。清除站点数据会移除记录。</p>
+  <p>导览、复测和地图练习在此浏览器保存时间、题号、选择、核对结果与提示使用情况。第 01 课试学不计入记录。理由与提问不写入浏览器存储。清除站点数据会移除记录。</p>
+  <div id="guideHistory"></div>
   <div id="cityHistory"></div>
   <div id="historyRows" class="panel"></div>
   <div class="rowtitle"><a href="#lesson">回到练习 →</a><button id="erase" class="textbtn">清空本地记录</button></div>
  </section>
  <p id="storageNotice" role="alert" class="error"></p>
 </main>
+<dialog id="assumptions" aria-labelledby="modelTitle">
+ <div class="rowtitle"><h2 id="modelTitle">模拟说明</h2><button class="icon" id="modelClose" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="modelText"></div>
+</dialog>
 <dialog id="atlasDialog" aria-labelledby="atlasDialogTitle">
  <div class="rowtitle"><h2 id="atlasDialogTitle"></h2><button class="icon" id="atlasClose" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
  <div id="libraryTabs" class="atlas-tabs" role="group" aria-label="索引类型">

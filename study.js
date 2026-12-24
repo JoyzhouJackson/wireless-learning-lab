@@ -43,7 +43,7 @@
   function drawRecords(){
     const rows = getRecords().reverse();
     $("historyRows").replaceChildren();
-    const count=window.CityAtlas.history();
+    const count=window.CityAtlas.history()+window.DayGuide.history();
     $("download").disabled=$("erase").disabled=!rows.length&&!count;
     if(!rows.length){$("historyRows").append(make("p","暂无课程复测记录。完成试学后，可选择「换题复测」。"));return;}
     for(const r of rows){
@@ -55,11 +55,12 @@
   }
   $("download").onclick=()=>{
     const data=getRecords().map(r=>({日期:new Date(r.time).toLocaleString("zh-CN"),题目:templates[r.caseId].change,判断:choices[r.decision],核对:r.correct?"正确":"需要补练",知识点:r.topic,使用提示:r.hinted}));
-    data.push(...window.CityAtlas.exportRows());
+    data.push(...window.DayGuide.exportRows(),...window.CityAtlas.exportRows());
+    data.sort((a,b)=>Date.parse(a.日期)-Date.parse(b.日期));
     const a=make("a","");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}));
     a.download="无线优化-复测记录.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   };
-  $("erase").onclick=()=>{if(confirm("清空本浏览器中的课程和地图练习记录？此操作无法撤销。")){localStorage.removeItem(storageKey);window.CityAtlas.clear();lastRecord="";drawRecords();draw();}};
+  $("erase").onclick=()=>{if(confirm("清空本浏览器中的导览、课程和地图练习记录？此操作无法撤销。")){localStorage.removeItem(storageKey);window.CityAtlas.clear();window.DayGuide.clear();lastRecord="";drawRecords();draw();}};
   for(const [n,[title,...steps]] of subjects.entries()){
     const article=make("article","");article.className="panel";
     const heading=make("div","阶段 0"+(n+1));heading.className="eyebrow";
@@ -74,13 +75,17 @@
   }
   function route(){
     const [hash,slug,action]=location.hash.slice(1).split("/");
-    const names={lesson:"当前课程",roadmap:"学习路线",history:"学习记录",city:"工程地图"};
-    const active=Object.hasOwn(names,hash)?hash:"city";
+    const names={guide:"城市导览",lesson:"当前课程",roadmap:"学习路线",history:"学习记录",city:"工程地图"};
+    const active=Object.hasOwn(names,hash)?hash:"guide";
     for(const id of Object.keys(names))$(id).hidden=id!==active;
     document.body.classList.toggle("showcity",active==="city");
+    document.body.classList.toggle("showguide",active==="guide");
     document.title=names[active]+" · 无线优化实验室";
     if($("contact").open)$("contact").close();
     if($("atlasDialog").open)$("atlasDialog").close();
+    if($("assumptions").open)$("assumptions").close();
+    if(active==="guide")window.DayGuide.visit(slug,action);
+    else window.DayGuide.stop();
     if(active==="city")window.CityAtlas.visit(slug,action);
     document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+active?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
     if(active==="history")drawRecords();
@@ -164,6 +169,7 @@
   };
   function plain(text){return text.normalize("NFC").replace(/\r\n?/g,"\n").replace(/[^\S\n]/gu," ").trim();}
   function message(){
+    if(!$("guide").hidden)return plain(window.DayGuide.message(plain($("question").value),dialogMode==="guide"));
     if(!$("city").hidden)return plain(window.CityAtlas.message(plain($("question").value),dialogMode==="atlas"));
     const q=phase===0?example:templates[idx], label=phase&&idx?"复测 "+idx:"试学";
     const intro="【无线节能练习】第 01 课 · "+label+"。A 拟休眠，居民楼 "+q.a+" 只能分给 B，公园 "+q.d+" 可分给 B 或 C，B 和 C 余量分别为 "+q.b+" 和 "+q.c+"，每单位消耗相同。";
@@ -173,6 +179,7 @@
   }
   function preview(){$("payload").textContent=message();$("sendNote").textContent="";}
   function open(mode){
+    if(!$("guide").hidden)window.DayGuide.pause();
     dialogMode=mode;
     $("contactTitle").textContent=mode==="ask"?"向老师提问":"把判断发回原对话";
     $("questionArea").hidden=mode!=="ask";$("preview").open=mode!=="ask";
@@ -181,6 +188,7 @@
   $("question").oninput=preview;
   $("askOpen").onclick=()=>open("ask");$("discuss").onclick=()=>open("review");
   $("city").addEventListener("atlas-review",()=>open("atlas"));
+  $("guide").addEventListener("guide-review",()=>open("guide"));
   $("dismiss").onclick=()=>$("contact").close();
   function ready(){
     if(dialogMode==="ask"&&!plain($("question").value)){$("sendNote").textContent="请先输入问题。";$("question").focus();return false;}

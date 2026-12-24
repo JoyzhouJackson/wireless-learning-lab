@@ -1,8 +1,18 @@
 # 无线优化实验室
 
-[打开工程地图](https://joyzhoujackson.github.io/wireless-learning-lab/) · [联合休眠演示](https://joyzhoujackson.github.io/wireless-learning-lab/#city/cluster/demo) · [第 01 课](https://joyzhoujackson.github.io/wireless-learning-lab/#lesson)
+[从第 0 课开始](https://joyzhoujackson.github.io/wireless-learning-lab/) · [工程地图](https://joyzhoujackson.github.io/wireless-learning-lab/#city) · [联合休眠演示](https://joyzhoujackson.github.io/wireless-learning-lab/#city/cluster/demo) · [第 01 课](https://joyzhoujackson.github.io/wireless-learning-lab/#lesson)
 
 在一座虚构城市中探索 21 个有工程出处的无线网络问题。每个点位都提供背景、目标、方法、技术路线、效果和适用范围。地图地点是教学示意，案例的真实地点或研究单位以每一条的原文为准。
+
+## 第 0 课
+
+1. [业务背景](https://joyzhoujackson.github.io/wireless-learning-lab/#guide/0)　从早高峰卡顿和深夜用电出发，区分运营商的服务约束和节电目标。
+2. [网络构成](https://joyzhoujackson.github.io/wireless-learning-lab/#guide/1)　跟随一次视频上传，点选手机、基站、承载网、核心网、应用服务。路径参考 [3GPP TS 23.501](https://www.etsi.org/deliver/etsi_TS/123500_123599/123501/18.12.00_60/ts_123501v181200p.pdf#page=45)，经过教学简化。
+3. [城市运行](https://joyzhoujackson.github.io/wireless-learning-lab/#guide/2/1900)　拖动时间轴或播放一天。点选区域可以跟踪局部负载，做完练习会推荐对应的工程问题。
+
+每一层先类比车间调度，再选一个判断并解释理由，最后核对选项、阅读图解反馈或换题复测。每层两道题。可直接切换层次，原有地图和课程链接仍然有效。
+
+导览在 `day-model.js` 中定义一个有比赛的模拟日。1,000 人分布在六个区域，每区只用一个独立小区表示。需求超过容量时会出现缺口。满足率按全城承接量除以全城需求计算。功率采用基础功率加业务增量的简化公式，累计耗电量用每五分钟采样的功率按梯形法估算。数据及箭头均为教学假设，不能代替真实网络测量或节能效果评估。
 
 ## 怎样读地图
 
@@ -32,7 +42,7 @@
 
 ## 数据与设备
 
-这是一个静态网站。复测记录和地图练习选择只保存在当前浏览器的站点存储中，各最多 150 条，可导出或清空。记录不跨设备自动同步。文字理由只在页面打开期间保留。请勿在题目里填写个人敏感信息或内部数据。
+这是一个静态网站。导览、复测和地图练习选择只保存在当前浏览器的站点存储中，各最多 150 条，可导出或清空。记录不跨设备自动同步。文字理由只在页面打开期间保留。请勿在题目里填写个人敏感信息或内部数据。
 
 网页不会向仓库提交答案。已单独配置 Windows 本机确认程序的用户可以在本机预览后将文字发送到预设对话。此程序及其配置不在仓库内。其他设备可使用复制功能。站点无法读取聊天历史或得知消息是否送达。
 
