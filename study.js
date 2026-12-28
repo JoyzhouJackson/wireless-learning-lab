@@ -43,7 +43,7 @@
   function drawRecords(){
     const rows = getRecords().reverse();
     $("historyRows").replaceChildren();
-    const count=window.CityAtlas.history()+window.DayGuide.history();
+    const count=window.CityAtlas.history()+window.DayGuide.history()+window.Research.history();
     $("download").disabled=$("erase").disabled=!rows.length&&!count;
     if(!rows.length){$("historyRows").append(make("p","暂无课程复测记录。完成试学后，可选择「换题复测」。"));return;}
     for(const r of rows){
@@ -55,12 +55,12 @@
   }
   $("download").onclick=()=>{
     const data=getRecords().map(r=>({日期:new Date(r.time).toLocaleString("zh-CN"),题目:templates[r.caseId].change,判断:choices[r.decision],核对:r.correct?"正确":"需要补练",知识点:r.topic,使用提示:r.hinted}));
-    data.push(...window.DayGuide.exportRows(),...window.CityAtlas.exportRows());
+    data.push(...window.DayGuide.exportRows(),...window.CityAtlas.exportRows(),...window.Research.exportRows());
     data.sort((a,b)=>Date.parse(a.日期)-Date.parse(b.日期));
     const a=make("a","");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}));
     a.download="无线优化-复测记录.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   };
-  $("erase").onclick=()=>{if(confirm("清空本浏览器中的导览、课程和地图练习记录？此操作无法撤销。")){localStorage.removeItem(storageKey);window.CityAtlas.clear();window.DayGuide.clear();lastRecord="";drawRecords();draw();}};
+  $("erase").onclick=()=>{if(confirm("清空本浏览器中的导览、课程、地图和课题记录？此操作无法撤销。")){localStorage.removeItem(storageKey);window.CityAtlas.clear();window.DayGuide.clear();window.Research.clear();lastRecord="";drawRecords();draw();}};
   for(const [n,[title,...steps]] of subjects.entries()){
     const article=make("article","");article.className="panel";
     const heading=make("div","阶段 0"+(n+1));heading.className="eyebrow";
@@ -75,7 +75,7 @@
   }
   function route(){
     const [hash,slug,action]=location.hash.slice(1).split("/");
-    const names={guide:"城市导览",lesson:"当前课程",roadmap:"学习路线",history:"学习记录",city:"工程地图"};
+    const names={guide:"城市导览",lesson:"当前课程",roadmap:"学习路线",history:"学习记录",city:"工程地图",research:"研究课题"};
     const active=Object.hasOwn(names,hash)?hash:"guide";
     for(const id of Object.keys(names))$(id).hidden=id!==active;
     document.body.classList.toggle("showcity",active==="city");
@@ -87,6 +87,7 @@
     if(active==="guide")window.DayGuide.visit(slug,action);
     else window.DayGuide.stop();
     if(active==="city")window.CityAtlas.visit(slug,action);
+    if(active==="research")window.Research.visit(slug,action);
     document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+active?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
     if(active==="history")drawRecords();
     window.scrollTo(0,0);
@@ -169,6 +170,7 @@
   };
   function plain(text){return text.normalize("NFC").replace(/\r\n?/g,"\n").replace(/[^\S\n]/gu," ").trim();}
   function message(){
+    if(!$("research").hidden)return plain(window.Research.message(plain($("question").value),dialogMode==="research"));
     if(!$("guide").hidden)return plain(window.DayGuide.message(plain($("question").value),dialogMode==="guide"));
     if(!$("city").hidden)return plain(window.CityAtlas.message(plain($("question").value),dialogMode==="atlas"));
     const q=phase===0?example:templates[idx], label=phase&&idx?"复测 "+idx:"试学";
@@ -189,6 +191,7 @@
   $("askOpen").onclick=()=>open("ask");$("discuss").onclick=()=>open("review");
   $("city").addEventListener("atlas-review",()=>open("atlas"));
   $("guide").addEventListener("guide-review",()=>open("guide"));
+  $("research").addEventListener("research-review",()=>open("research"));
   $("dismiss").onclick=()=>$("contact").close();
   function ready(){
     if(dialogMode==="ask"&&!plain($("question").value)){$("sendNote").textContent="请先输入问题。";$("question").focus();return false;}

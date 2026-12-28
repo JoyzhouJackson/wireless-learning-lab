@@ -182,6 +182,8 @@
     foot.append(button('查证据与论文','textbtn',()=>switchTab('proof')),button('做一道迁移题 →','primary',()=>switchTab('practice')));
     area.append(link('原始出处 · '+c.sources[0].name,c.sources[0].url,'main-source'),foot);
     if(['cluster','sector','sleep'].includes(c.id))area.append(link('进入第 01 课 · 用图解验证谁能接手业务 →','#lesson','lesson-link'));
+    const study=window.Research?.connection(c.id);
+    if(study)area.append(link('课题练习 · '+study.label+' →',study.href,'study-src'));
   }
   function bars(area,caption,values,max){
     const chart=node('div','','result-chart');

@@ -1,6 +1,6 @@
 # 无线优化实验室
 
-[从第 0 课开始](https://joyzhoujackson.github.io/wireless-learning-lab/) · [工程地图](https://joyzhoujackson.github.io/wireless-learning-lab/#city) · [联合休眠演示](https://joyzhoujackson.github.io/wireless-learning-lab/#city/cluster/demo) · [第 01 课](https://joyzhoujackson.github.io/wireless-learning-lab/#lesson)
+[从第 0 课开始](https://joyzhoujackson.github.io/wireless-learning-lab/) · [工程地图](https://joyzhoujackson.github.io/wireless-learning-lab/#city) · [联合休眠演示](https://joyzhoujackson.github.io/wireless-learning-lab/#city/cluster/demo) · [第 01 课](https://joyzhoujackson.github.io/wireless-learning-lab/#lesson) · [研究课题](https://joyzhoujackson.github.io/wireless-learning-lab/#research/energy/1)
 
 在一座虚构城市中探索 21 个有工程出处的无线网络问题。每个点位都提供背景、目标、方法、技术路线、效果和适用范围。地图地点是教学示意，案例的真实地点或研究单位以每一条的原文为准。
 
@@ -13,6 +13,23 @@
 每一层先类比车间调度，再选一个判断并解释理由，最后核对选项、阅读图解反馈或换题复测。每层两道题。可直接切换层次，原有地图和课程链接仍然有效。
 
 导览在 `day-model.js` 中定义一个有比赛的模拟日。1,000 人分布在六个区域，每区只用一个独立小区表示。需求超过容量时会出现缺口。满足率按全城承接量除以全城需求计算。功率采用基础功率加业务增量的简化公式，累计耗电量用每五分钟采样的功率按梯形法估算。数据及箭头均为教学假设，不能代替真实网络测量或节能效果评估。
+
+## 从工程问题到独立实验
+
+[南航公开的课题材料](https://aero.nuaa.edu.cn/_upload/article/files/6b/82/2c3f74d840349f5494e1a75e23a8/caa1e328-d543-48b4-a542-a06dda97a850.pdf)共列出五道难题。第 1 页由体验 Lab 出题，第 2、3 页来自 GTS 算法与技术开发部，第 4、5 页来自软件业务公共开发部。以各页署名为准。研究目标不能当作现网成绩。
+
+在[节能主线](https://joyzhoujackson.github.io/wireless-learning-lab/#research/energy/1)里，先借用备用机的类比计算余量，再检查预测偏差，比较四种休眠方案。最后自己设一条规则，在普通夜间和体育场两组各五个模拟小时中检验。第一次迁移沿用前一步的参数，之后再改参数的结果标为复盘。直接进入迁移步骤时，若没有开发组记录，会明确采用示例规则。
+
+网页和 [Python 练习](./sleep_experiment.py) 使用同一组教学数据。下载脚本后用 Python 3 运行，可修改 `decide` 函数。决策时只看预测需求和邻区可用容量。先比较开发组，记下预判后固定规则，再加 `--transfer` 检查另一批数据。
+
+```sh
+python sleep_experiment.py --reserve 0 --priority light
+python sleep_experiment.py --reserve 0 --priority light --transfer
+```
+
+各窗口相互独立，覆盖合格且资源已折算到相同单位。只衡量是否全部承接与相对全开的模拟净节电，未模拟功率控制、网络干扰、切换开销或真实服务质量。这组参数实验不能替代原题的规模化求解与现场验证。
+
+四个延伸方向分别是[多任务迁移](https://joyzhoujackson.github.io/wireless-learning-lab/#research/tasks/1)、[事实核查](https://joyzhoujackson.github.io/wireless-learning-lab/#research/facts/1)、[无效声拒识](https://joyzhoujackson.github.io/wireless-learning-lab/#research/voice/1)和[视频质检](https://joyzhoujackson.github.io/wireless-learning-lab/#research/video/1)。每个方向各有一次判断和一次变式，课件下方可展开方法与证据边界。
 
 ## 怎样读地图
 
@@ -42,7 +59,7 @@
 
 ## 数据与设备
 
-这是一个静态网站。导览、复测和地图练习选择只保存在当前浏览器的站点存储中，各最多 150 条，可导出或清空。记录不跨设备自动同步。文字理由只在页面打开期间保留。请勿在题目里填写个人敏感信息或内部数据。
+这是一个静态网站。导览、复测、地图和研究课题记录只保存在当前浏览器的站点存储中，各最多 150 条，可导出或清空。记录不跨设备自动同步。文字理由只在页面打开期间保留。主动下载的个人实验记录含本次文字预判，学习记录的批量导出不含理由。请勿在题目里填写个人敏感信息或内部数据。
 
 网页不会向仓库提交答案。已单独配置 Windows 本机确认程序的用户可以在本机预览后将文字发送到预设对话。此程序及其配置不在仓库内。其他设备可使用复制功能。站点无法读取聊天历史或得知消息是否送达。
 
